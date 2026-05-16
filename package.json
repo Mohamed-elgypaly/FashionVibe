@@ -1,0 +1,36 @@
+{
+  "name": "fashionvibe-api",
+  "version": "1.0.0",
+  "description": "High-performance E-commerce API for fashion catalogs",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest run"
+  },
+  "keywords": ["node", "fastify", "mongodb", "ecommerce", "typescript"],
+  "author": "Senior Backend Architect",
+  "license": "MIT",
+  "dependencies": {
+    "fastify": "^4.26.0",
+    "@fastify/cors": "^9.0.1",
+    "@fastify/helmet": "^11.1.1",
+    "@fastify/jwt": "^8.0.0",
+    "mongoose": "^8.2.0",
+    "zod": "^3.22.4",
+    "dotenv": "^16.4.5",
+    "pino": "^8.19.0",
+    "argon2": "^0.40.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.1",
+    "vitest": "^1.3.1",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/parser": "^7.1.0",
+    "@typescript-eslint/eslint-plugin": "^7.1.0"
+  }
+}
