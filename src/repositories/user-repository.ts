@@ -1,4 +1,11 @@
-import { User } from '@/models/user';
+import { User } from '../models/user';
+
+export interface CreateUserInput {
+  email: string;
+  password: string;
+  fullName?: string;
+  role?: 'user' | 'admin';
+}
 
 export class UserRepository {
   async findById(id: string) {
@@ -9,12 +16,12 @@ export class UserRepository {
     return User.findOne({ email }).exec();
   }
 
-  async create(userData: any) {
+  async create(userData: CreateUserInput) {
     const user = new User(userData);
     return user.save();
   }
 
-  async update(id: string, updateData: any) {
+  async update(id: string, updateData: Partial<CreateUserInput>) {
     return User.findByIdAndUpdate(id, updateData, { new: true }).exec();
   }
 
